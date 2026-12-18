@@ -1,0 +1,7 @@
+R'Cycles App – version hors ligne (GitHub Pages)
+1. Créer un dépôt GitHub (public), y déposer : index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png
+2. Settings > Pages > Deploy from a branch > main / (root)
+3. Dans Apps Script : coller Code.gs, puis Déployer > Gérer les déploiements > ✏️ > Nouvelle version
+   Le déploiement doit être « Exécuter en tant que : moi » et « Qui a accès : Tout le monde ».
+4. Ouvrir l'adresse https://<compte>.github.io/<dépôt>/ sur la tablette, coller l'URL /exec au premier lancement,
+   puis menu Chrome > « Installer l'application ».
