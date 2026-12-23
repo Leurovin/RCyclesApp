@@ -60,6 +60,14 @@
     .app-logo-login { width: 150px; height: 150px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
     .app-logo-home { width: 72px; height: 72px; }
     .pre-wrap { white-space: pre-wrap; }
+    .btn-home { background: #0b5ed7; color: #fff !important; border: 0; font-weight: 700; font-size: 1.1rem; padding: .6rem 1.2rem; border-radius: .7rem; box-shadow: 0 2px 6px rgba(11,94,215,.35); }
+    .btn-home:hover, .btn-home:active { background: #084298; }
+    .bill-row { display: flex; border-bottom: 1px solid #dee2e6; padding: .55rem 0; }
+    .bill-desc { flex: 0 0 75%; max-width: 75%; padding-right: .6rem; }
+    .bill-price { flex: 0 0 25%; max-width: 25%; text-align: right; font-weight: 700; }
+    .bill-head { background: #e9f3ea; font-weight: 700; border-radius: .4rem .4rem 0 0; padding-left: .5rem; padding-right: .5rem; }
+    .bill-total { background: #f8f9fa; font-size: 1.15rem; font-weight: 800; padding-left: .5rem; padding-right: .5rem; }
+    #scanReader { width: 100%; min-height: 120px; }
     @media (max-width: 576px) {
       .navbar-brand { font-size: 1rem; }
       .card.p-4 { padding: 1rem !important; }
@@ -227,7 +235,7 @@
           <h4><i class="fas fa-search me-2 text-success"></i>Consulter / Rechercher des Fiches Vélos</h4>
           <div>
             <button class="btn btn-success btn-sm me-2" onclick="showSection('tabVelos')"><i class="fas fa-plus me-1"></i>Nouveau vélo</button>
-            <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Accueil</button>
+            <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
           </div>
         </div>
         <input type="text" id="searchVeloInput" class="form-control mb-3" placeholder="Filtrer par n° d'ordre, marque, couleur ou propriétaire..." onkeyup="filterVelos()">
@@ -259,7 +267,7 @@
           <div>
             <button class="btn btn-success btn-sm me-2" onclick="showSection('tabPropriétaires')"><i class="fas fa-user-plus me-1"></i>Nouveau propriétaire</button>
             <button class="btn btn-outline-primary btn-sm me-2" onclick="exportFilteredContacts()" title="Envoie la liste affichée vers les contacts de ce téléphone"><i class="fas fa-address-book me-1"></i>Exporter vers mes contacts</button>
-            <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Accueil</button>
+            <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
           </div>
         </div>
         <input type="text" id="searchPropInput" class="form-control mb-3" placeholder="Filtrer par nom, prénom, structure, téléphone ou e-mail..." onkeyup="filterProprietaires()">
@@ -287,7 +295,7 @@
       <div class="card p-4">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <h4><i class="fas fa-bicycle me-2 text-success"></i>Ajouter une Fiche Vélo</h4>
-          <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Retour à l'accueil</button>
+          <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
         </div>
         <form id="formVelo" onsubmit="submitVelo(event)">
           <div class="row g-3">
@@ -346,7 +354,7 @@
       <div class="card p-4">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <h4><i class="fas fa-user-plus me-2 text-success"></i>Ajouter un Propriétaire (Fiche complète)</h4>
-          <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Retour à l'accueil</button>
+          <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
         </div>
         <form id="formProprietaire" onsubmit="submitProprietaire(event)">
           <div class="border rounded p-3 mb-3 bg-light" id="phoneContactBox">
@@ -377,7 +385,7 @@
           <h4><i class="fas fa-tools me-2 text-success"></i>Consulter / Rechercher des Interventions</h4>
           <div>
             <button class="btn btn-success btn-sm me-2" onclick="openInterventionModalDirect('')"><i class="fas fa-wrench me-1"></i>Nouvelle intervention</button>
-            <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Accueil</button>
+            <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
           </div>
         </div>
         <div class="row g-3 mb-3">
@@ -416,7 +424,7 @@
       <div class="card p-4">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <h4><i class="fas fa-euro-sign me-2 text-success"></i>Comptabilité et Bilan</h4>
-          <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Retour à l'accueil</button>
+          <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
         </div>
 
         <div class="row">
@@ -499,7 +507,7 @@
           <div class="d-flex flex-wrap gap-2">
             <button class="btn btn-success btn-sm" onclick="openArticleModal('')"><i class="fas fa-plus me-1"></i>Nouvel article</button>
             <button class="btn btn-outline-success btn-sm" onclick="showSection('tabClientsBoutique')"><i class="fas fa-users me-1"></i>Clients de la boutique</button>
-            <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Accueil</button>
+            <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
           </div>
         </div>
 
@@ -517,7 +525,7 @@
           <div id="stockSummary" class="mt-2" style="display:none;"></div>
         </div>
         <div class="row g-2 mb-3">
-          <div class="col-md-8"><input type="text" id="searchBoutiqueInput" class="form-control" placeholder="Filtrer par n° (B26-001), produit, marque, descriptif, couleur, règlement ou client..." onkeyup="renderBoutique()"></div>
+          <div class="col-md-8"><div class="input-group"><button type="button" class="btn btn-primary" onclick="scanForBoutique()" title="Lire un code-barres ou un QR"><i class="fas fa-barcode"></i></button><input type="text" id="searchBoutiqueInput" class="form-control" placeholder="Filtrer par n° (B26-001), produit, marque, descriptif, couleur, règlement ou client..." onkeyup="renderBoutique()"></div></div>
           <div class="col-md-4">
             <select id="filterBoutiqueStatut" class="form-select" onchange="renderBoutique()">
               <option value="">Tous les articles</option>
@@ -545,7 +553,7 @@
           <h4><i class="fas fa-boxes me-2 text-success"></i>État du stock de la boutique <small class="text-muted fs-6">(articles non vendus)</small></h4>
           <div class="d-flex flex-wrap gap-2">
             <button class="btn btn-success btn-sm" onclick="showSection('tabBoutique')"><i class="fas fa-store me-1"></i>Boutique</button>
-            <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Accueil</button>
+            <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
           </div>
         </div>
         <div class="p-3 bg-light rounded border mb-3">
@@ -595,7 +603,7 @@
       <div class="card p-4">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <h4><i class="fas fa-clock me-2 text-success"></i>En cours à l'atelier</h4>
-          <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Retour à l'accueil</button>
+          <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
         </div>
 
         <!-- CHRONOMETRES ATELIER (par utilisateur, un par intervention, conservés côté serveur) -->
@@ -698,7 +706,7 @@
           <h4><i class="fas fa-users me-2 text-success"></i>Utilisateurs</h4>
           <div>
             <button class="btn btn-success btn-sm me-2" onclick="openUserModal('')"><i class="fas fa-user-plus me-1"></i>Nouvel utilisateur</button>
-            <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Accueil</button>
+            <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
           </div>
         </div>
         <p class="small text-muted" data-level="4">Un Super administrateur doit avoir l'adresse e-mail de son compte Google : la feuille de calcul lui est partagée automatiquement (et l'accès est retiré s'il change de rôle ou est désactivé).</p>
@@ -720,7 +728,7 @@
           <h4><i class="fas fa-list me-2 text-success"></i>Journal des actions (300 dernières)</h4>
           <div>
             <button class="btn btn-outline-success btn-sm me-2" onclick="loadLogs()"><i class="fas fa-sync"></i></button>
-            <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Accueil</button>
+            <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
           </div>
         </div>
         <input type="text" id="searchLogsInput" class="form-control mb-3" placeholder="Filtrer (utilisateur, action, n°...)" onkeyup="renderLogs()">
@@ -738,7 +746,7 @@
       <div class="card p-4">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <h4><i class="fas fa-trash-restore me-2 text-success"></i>Corbeille</h4>
-          <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Accueil</button>
+          <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
         </div>
         <p class="small text-muted">Les éléments supprimés restent dans la feuille de calcul. Tu peux les restaurer ici ; les écritures comptables liées sont recalculées.</p>
         <div class="table-responsive">
@@ -755,11 +763,11 @@
       <div class="card p-4">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <h4>À propos de R'Cycles App</h4>
-          <button class="btn btn-outline-secondary btn-sm" onclick="showSection('tabAccueil')"><i class="fas fa-home me-1"></i>Retour à l'accueil</button>
+          <button class="btn btn-home" onclick="showSection('tabAccueil')"><i class="fas fa-home me-2"></i>Retour à l'accueil</button>
         </div>
         <ul class="list-unstyled mt-3">
           <li><strong>Programme :</strong> R'Cycles App</li>
-          <li><strong>Version :</strong> 4.10.1 (181226-0430, modifié le 18/12/2026)</li>
+          <li><strong>Version :</strong> 4.11.0 (231226-0557, modifié le 23/12/2026)</li>
           <li><strong>Auteur :</strong> Vincent Lefrant - contact@vincentlefrant.fr</li>
           <li class="mt-3"><strong>Droits de chaque profil :</strong><div class="rights-box mt-2"></div></li>
           <li class="mt-2 text-muted">Ce programme gratuit a été testé en situation réelle. Toutes les fonctions marchent correctement (tests réalisés sous Google Chrome). L'auteur décline toute responsabilité si l'utilisateur ne maîtrise pas l'outil.</li>
@@ -978,6 +986,10 @@
               <div class="col-12"><label class="form-label">Descriptif</label><textarea id="arDesc" class="form-control" rows="2" placeholder="Ex : casque adulte taille M, antivol U, sacoche arrière..."></textarea></div>
               <div class="col-md-6"><label class="form-label">Prix d'achat (€)</label><input type="number" step="0.01" min="0" id="arAchat" class="form-control"></div>
               <div class="col-md-6"><label class="form-label">Prix de vente proposé (€)</label><input type="number" step="0.01" min="0" id="arPropose" class="form-control"></div>
+              <div class="col-12"><label class="form-label">Code-barres du produit (facultatif)</label>
+                <div class="input-group"><input type="text" id="arEan" class="form-control" placeholder="EAN du fabricant : scanné ou saisi" autocomplete="off">
+                  <button type="button" class="btn btn-outline-primary" onclick="openCodeScanner(c => { document.getElementById('arEan').value = c; }, articleModal)"><i class="fas fa-barcode me-1"></i>Scanner</button></div>
+                <div class="form-text">Permet de retrouver le produit en le scannant lors d'une réparation. Sans code-barres, le n° B26-xxx de l'étiquette sert de code.</div></div>
               <div class="col-md-6" id="arQteBox"><label class="form-label">Quantité entrée en stock</label><input type="number" step="1" min="1" max="50" value="1" id="arQte" class="form-control">
                 <div class="form-text">Un numéro B26-xxx par exemplaire (maximum 50 d'un coup).</div></div>
               <input type="hidden" id="arKeepPhoto"><input type="hidden" id="arDupFrom">
@@ -992,6 +1004,56 @@
               <div class="col-12"><button type="submit" class="btn btn-primary w-100">Enregistrer</button></div>
             </div>
           </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCAN d'un code (QR ou code-barres) -->
+  <div class="modal fade" id="modalScan" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white py-2"><h5 class="modal-title"><i class="fas fa-barcode me-2"></i>Lire un code</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div id="scanReader"></div>
+          <p class="small text-muted my-2" id="scanMsg"></p>
+          <label class="btn btn-primary w-100 btn-lg mb-2"><i class="fas fa-camera me-2"></i>Prendre une photo du code
+            <input type="file" accept="image/*" capture="environment" class="d-none" onchange="scanCodeFromPhoto(this)"></label>
+          <div class="input-group">
+            <input type="text" id="scanManual" class="form-control" placeholder="ou saisir le code" autocomplete="off" inputmode="text" onkeydown="if(event.key==='Enter'){event.preventDefault();codeScanned(this.value);}">
+            <button type="button" class="btn btn-outline-secondary" onclick="codeScanned(document.getElementById('scanManual').value)">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERVENTION : pièce / produit boutique (code-barres + quantité) -->
+  <div class="modal fade" id="modalAddPart" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title"><i class="fas fa-cogs me-2"></i>Pièce utilisée - intervention <span id="apRef"></span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="apInter">
+          <label class="form-label fw-bold">Code de la pièce</label>
+          <div class="input-group mb-2">
+            <button type="button" class="btn btn-primary" onclick="scanForPart()" title="Scanner"><i class="fas fa-barcode me-1"></i>Scanner</button>
+            <input type="text" id="apCode" class="form-control" placeholder="n° B26-xxx ou code-barres" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupPart();}">
+            <button type="button" class="btn btn-outline-secondary" onclick="lookupPart()">OK</button>
+          </div>
+          <div class="mb-3"><label class="form-label small mb-0">ou choisir dans le stock</label><select id="apList" class="form-select" onchange="pickPartFromList()"></select></div>
+          <div id="apInfo" class="alert alert-light border" style="display:none;"></div>
+          <div id="apForm" style="display:none;">
+            <div class="row g-3">
+              <div class="col-6"><label class="form-label fw-bold">Quantité</label><input type="number" id="apQte" class="form-control form-control-lg" min="1" max="50" step="1" value="1" inputmode="numeric"></div>
+              <div class="col-6" id="apPrixBox"><label class="form-label">Tarif unitaire (€)</label><input type="number" id="apPrix" class="form-control form-control-lg" min="0" step="0.01"></div>
+              <div class="col-12"><button type="button" class="btn btn-success btn-lg w-100" onclick="submitPart()"><i class="fas fa-plus me-1"></i>Ajouter à la facture</button>
+                <div class="form-text">Les exemplaires sont sortis du stock et facturés. Le règlement suit celui de l'intervention.</div></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2932,6 +2994,8 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
         saleModal = mk('modalVente');
         interFinModal = mk('modalInterFin');
         interBoutModal = mk('modalInterBout');
+        scanModal = mk('modalScan'); addPartModal = mk('modalAddPart');
+        document.getElementById('modalScan').addEventListener('hidden.bs.modal', onScanHidden);
         clientBModal = mk('modalClientB');
         printModal = mk('modalPrint');
         document.getElementById('modalPrint').addEventListener('hidden.bs.modal', () => { printerOverride = null; });
@@ -3653,6 +3717,13 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
       document.querySelectorAll('.app-section').forEach(el => el.style.display = 'none');
       target.style.display = 'block';
       window.scrollTo(0, 0);
+      // « Retour à l'accueil » sur toutes les pages (ajouté en haut de la page s'il n'y est pas déjà)
+      if (sectionId !== 'tabAccueil' && !target.querySelector('.btn-home')) {
+        const bar = document.createElement('div');
+        bar.className = 'mb-3';
+        bar.innerHTML = '<button class="btn btn-home" onclick="showSection(\'tabAccueil\')"><i class="fas fa-home me-2"></i>Retour à l\'accueil</button>';
+        target.insertBefore(bar, target.firstChild);
+      }
       if (sectionId === 'tabVelos') {
         if (!document.getElementById('vForfaitPrise').value) document.getElementById('vForfaitPrise').value = todayInput();
       }
@@ -4811,20 +4882,23 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
 
       const tabs = [
         { label: '<i class="fas fa-wrench me-1"></i>Intervention', html: htmlTab1 },
+        { label: '<i class="fas fa-file-invoice me-1"></i>Pièces et facturation', html: billingTabHtml(i) },
         { label: '<i class="fas fa-clock me-1"></i>Temps passé', html: htmlTab2 }
       ];
       if (level() >= 2) {
         let iCompta = appDataCache.comptaEntries.filter(c => c.ref === i.numero);
-        let paye = iCompta.filter(c => c.type.toLowerCase() === 'recette').reduce((acc, c) => acc + c.montant, 0);
+        const piecesTot = (i.lignes || []).reduce((acc, l) => acc + (Number(l.prix) || 0), 0);
+        let paye = iCompta.filter(c => c.type.toLowerCase() === 'recette').reduce((acc, c) => acc + c.montant, 0)
+          + appDataCache.comptaEntries.filter(c => c.inter === i.numero && c.type.toLowerCase() === 'recette' && /^B\d/.test(c.ref || '')).reduce((acc, c) => acc + c.montant, 0);
         let veloCompta = appDataCache.comptaEntries.filter(c => veloLinked(c, i.numeroVelo) || c.ref === i.numero || c.inter === i.numero);
         const attente = /^ATTENTE-/.test(i.numero);
-        let htmlTab3 = `<h5 class="text-success mb-3">Suivi financier</h5>${soldeBadge(i.montant, paye, 'Reste dû sur cette intervention', i.montant > 0 ? 'Intervention entièrement réglée' : 'Rien à encaisser sur cette intervention')}`;
+        let htmlTab3 = `<h5 class="text-success mb-3">Suivi financier</h5>${soldeBadge(i.montant + piecesTot, paye, 'Reste dû sur cette intervention', (i.montant + piecesTot) > 0 ? 'Intervention entièrement réglée' : 'Rien à encaisser sur cette intervention')}`;
         htmlTab3 += attente
           ? `<p class="small text-muted">Cette intervention n'est pas encore envoyée (hors ligne) : tu pourras y rattacher des dépenses, recettes ou produits dès qu'elle sera enregistrée.</p>`
           : `<div class="d-flex flex-wrap gap-2 mb-3">
               <button type="button" class="btn btn-outline-danger btn-sm" onclick="openInterFin('${jsq(i.numero)}','Dépense')"><i class="fas fa-minus-circle me-1"></i>Ajouter une dépense</button>
               <button type="button" class="btn btn-outline-success btn-sm" onclick="openInterFin('${jsq(i.numero)}','Recette')"><i class="fas fa-plus-circle me-1"></i>Ajouter une recette</button>
-              <button type="button" class="btn btn-outline-primary btn-sm" onclick="openInterBoutique('${jsq(i.numero)}')"><i class="fas fa-store me-1"></i>Ajouter un produit de la boutique</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" onclick="openAddPart('${jsq(i.numero)}')"><i class="fas fa-barcode me-1"></i>Ajouter une pièce / un produit</button>
             </div>`;
         htmlTab3 += `<h6 class="fw-bold mt-2">Toutes les recettes et dépenses du vélo ${esc(i.numeroVelo)}</h6>`;
         htmlTab3 += financeSummary(veloCompta, '');
@@ -5306,7 +5380,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
     /* ---------------------------------------------------------------
      * BOUTIQUE (Utilisateur avancé et +) : articles, ventes, clients de la boutique
      * --------------------------------------------------------------- */
-    let articleModal, saleModal, clientBModal, interFinModal, interBoutModal;
+    let articleModal, saleModal, clientBModal, interFinModal, interBoutModal, scanModal, addPartModal;
 
     function articles() { return (appDataCache && appDataCache.boutique) || []; }
     function clientsB() { return (appDataCache && appDataCache.clientsBoutique) || []; }
@@ -5344,7 +5418,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
       const rows = list.filter(a => {
         if (st && a.statut !== st) return false;
         if (!q) return true;
-        return [a.numero, a.nom, a.marque, a.description, a.couleur, a.reglement, clientBName(a.clientId)].join(' ').toLowerCase().includes(q);
+        return [a.numero, a.nom, a.marque, a.description, a.couleur, a.reglement, a.ean, clientBName(a.clientId)].join(' ').toLowerCase().includes(q);
       }).sort((x, y) => y.numero.localeCompare(x.numero));
       const ss = document.getElementById('stockSummary');
       if (ss && ss.style.display === 'block') { ss.style.display = 'none'; toggleStockSummary(); }
@@ -5451,6 +5525,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
         document.getElementById('arDesc').value = a.description;
         document.getElementById('arAchat').value = a.prixAchat;
         document.getElementById('arPropose').value = a.prixPropose;
+        document.getElementById('arEan').value = a.ean || '';
       }
       const th = a ? driveThumbUrl(a.photoUrl, 300) : '';
       document.getElementById('arThumbBox').style.display = th && !dup ? 'block' : 'none';
@@ -5474,6 +5549,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
         prixAchat: document.getElementById('arAchat').value,
         prixPropose: document.getElementById('arPropose').value,
         quantite: document.getElementById('arQte').value,
+        ean: document.getElementById('arEan').value.trim(),
         clearPhoto: document.getElementById('arClearPhoto').checked,
         duplicataDe: dupFrom, photoUrl: dupFrom ? document.getElementById('arKeepPhoto').value : ''
       };
@@ -5511,6 +5587,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
           <p><strong>Marque :</strong> ${esc(a.marque || '-')}</p>
           <p><strong>Couleur :</strong> ${esc(a.couleur || '-')}</p>
           <p><strong>Descriptif :</strong> <span class="pre-wrap">${esc(a.description || '-')}</span></p>
+          ${a.ean ? `<p><strong>Code-barres :</strong> ${esc(a.ean)}</p>` : ''}
           <p><strong>Prix d'achat :</strong> ${a.prixAchat === '' ? '-' : euros(a.prixAchat)} &nbsp; <strong>Prix proposé :</strong> ${a.prixPropose === '' ? '-' : euros(a.prixPropose)}</p>
         </div></div>`;
       if (vendu) {
@@ -5574,6 +5651,189 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
         toast(res.queued ? 'Enregistré sur cet appareil (hors ligne)' : data.type + ' ajoutée à l\'intervention');
         loadAppData(true, () => openInterventionDetail(numero));
       });
+    }
+
+
+    /* ---------------------------------------------------------------
+     * LECTEUR DE CODES (QR et codes-barres) + PIÈCES D'UNE INTERVENTION
+     * --------------------------------------------------------------- */
+    let scanner = null, scanCb = null, scanReturn = null, scanResult = null;
+
+    function inGoogleFrame() { try { return window.self !== window.top; } catch (e) { return true; } }
+
+    /** Ouvre le lecteur ; cb(code) est appelé avec le texte lu ; returnModal : fenêtre à rouvrir ensuite */
+    function openCodeScanner(cb, returnModal) {
+      scanCb = cb; scanReturn = returnModal || null; scanResult = null;
+      if (scanReturn) { try { scanReturn.hide(); } catch (e) {} }
+      document.getElementById('scanManual').value = '';
+      document.getElementById('scanMsg').innerText = '';
+      const box = document.getElementById('scanReader'); box.innerHTML = '';
+      setTimeout(() => {
+        scanModal.show();
+        if (!inGoogleFrame() && typeof Html5Qrcode !== 'undefined' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            scanner = new Html5Qrcode('scanReader');
+            scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 280, height: 160 } }, txt => codeScanned(txt), () => {})
+              .catch(() => { scanner = null; document.getElementById('scanMsg').innerText = "Caméra indisponible : prends une photo du code ou saisis-le."; });
+            document.getElementById('scanMsg').innerText = 'Présente le code devant la caméra.';
+          } catch (e) { scanner = null; }
+        } else {
+          document.getElementById('scanMsg').innerText = "Dans l'application Google, la caméra directe est bloquée : prends une photo du code (ou utilise un lecteur Bluetooth/USB dans la case de saisie).";
+        }
+        setTimeout(() => { try { document.getElementById('scanManual').focus(); } catch (e) {} }, 400);
+      }, scanReturn ? 250 : 0);
+    }
+
+    function stopScanner() {
+      if (!scanner) return;
+      const sc = scanner; scanner = null;
+      try { sc.stop().then(() => { try { sc.clear(); } catch (e) {} }).catch(() => {}); } catch (e) {}
+    }
+
+    function codeScanned(text) {
+      const t = String(text || '').trim();
+      if (!t) return;
+      scanResult = t;
+      stopScanner();
+      scanModal.hide();
+    }
+
+    function onScanHidden() {
+      stopScanner();
+      const cb = scanCb, ret = scanReturn, res = scanResult;
+      scanCb = null; scanReturn = null; scanResult = null;
+      if (ret) { try { ret.show(); } catch (e) {} }
+      if (res && cb) setTimeout(() => cb(res), ret ? 300 : 0);
+    }
+
+    function scanCodeFromPhoto(input) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      const fail = () => { showBusy(false); document.getElementById('scanMsg').innerText = "Code illisible sur cette photo : rapproche-toi, évite les reflets et recommence, ou saisis le code."; };
+      showBusy(true);
+      const viaLib = () => {
+        if (typeof Html5Qrcode === 'undefined') { fail(); return; }
+        const rd = new Html5Qrcode('scanReader');
+        rd.scanFile(file, false).then(t => { showBusy(false); try { rd.clear(); } catch (e) {} codeScanned(t); }).catch(() => { try { rd.clear(); } catch (e) {} fail(); });
+      };
+      if ('BarcodeDetector' in window && window.createImageBitmap) {
+        const go = fm => createImageBitmap(file).then(bmp => new BarcodeDetector(fm ? { formats: fm } : undefined).detect(bmp))
+          .then(codes => { if (codes && codes.length) { showBusy(false); codeScanned(codes[0].rawValue); } else viaLib(); }).catch(viaLib);
+        if (BarcodeDetector.getSupportedFormats) BarcodeDetector.getSupportedFormats().then(go, () => go(null)); else go(null);
+      } else viaLib();
+    }
+
+    function scanForBoutique() {
+      openCodeScanner(code => {
+        const m = String(code).toUpperCase().match(/B\d{2}-\d+/);
+        const q = m ? m[0] : String(code).trim();
+        document.getElementById('searchBoutiqueInput').value = q;
+        renderBoutique();
+        if (m && articles().some(a => a.numero.toUpperCase() === m[0])) openArticleDetail(articles().find(a => a.numero.toUpperCase() === m[0]).numero);
+      });
+    }
+
+    /* ---- Facturation des pièces d'une intervention ---- */
+    let apPart = null;
+
+    function billingTabHtml(i) {
+      const lignes = i.lignes || [];
+      const mo = Number(i.montant) || 0;
+      const tot = lignes.reduce((s, l) => s + (Number(l.prix) || 0), 0);
+      const attente = /^ATTENTE-/.test(i.numero);
+      let h = `<h5 class="text-success mb-3">Facturation</h5>`;
+      h += `<div class="bill-row bill-head"><div class="bill-desc">Descriptif</div><div class="bill-price">Tarif</div></div>`;
+      h += `<div class="bill-row"><div class="bill-desc"><strong>Intervention</strong><div class="small text-muted">Main d'œuvre / prestation</div></div><div class="bill-price">${euros(mo)}</div></div>`;
+      if (!lignes.length) h += `<div class="bill-row"><div class="bill-desc text-muted">Aucune pièce facturée.</div><div class="bill-price"></div></div>`;
+      lignes.forEach(l => {
+        h += `<div class="bill-row"><div class="bill-desc"><strong>${esc(l.nom)}</strong><div class="small text-muted">${l.detail ? esc(l.detail) + ' · ' : ''}${esc(l.numero)}</div></div>
+          <div class="bill-price">${euros(l.prix)}<div><a href="#" class="small text-danger fw-normal text-decoration-none" onclick="removePart('${jsq(i.numero)}','${jsq(l.numero)}'); return false;"><i class="fas fa-undo me-1"></i>retirer</a></div></div></div>`;
+      });
+      h += `<div class="bill-row bill-total"><div class="bill-desc">TOTAL (intervention + pièces)</div><div class="bill-price">${euros(mo + tot)}</div></div>`;
+      h += `<p class="small text-muted mt-2 mb-3">Règlement : <strong>${esc(i.reglement || 'non indiqué')}</strong>. Les pièces suivent le règlement de l'intervention.</p>`;
+      h += attente
+        ? `<p class="small text-muted">Intervention pas encore envoyée (hors ligne) : tu pourras ajouter des pièces dès qu'elle sera enregistrée.</p>`
+        : `<button type="button" class="btn btn-success btn-lg" onclick="openAddPart('${jsq(i.numero)}')"><i class="fas fa-barcode me-2"></i>Ajouter une pièce</button>`;
+      return h;
+    }
+
+    function openAddPart(numero, keepCode) {
+      const i = appDataCache.interventions.find(x => x.numero === numero);
+      if (!i) return;
+      apPart = null;
+      detailModal.hide();
+      document.getElementById('apInter').value = numero;
+      document.getElementById('apRef').innerText = numero;
+      document.getElementById('apCode').value = '';
+      document.getElementById('apInfo').style.display = 'none';
+      document.getElementById('apForm').style.display = 'none';
+      document.getElementById('apQte').value = 1;
+      document.getElementById('apPrixBox').style.display = level() >= 2 ? 'block' : 'none';
+      document.getElementById('apList').innerHTML = '<option value="">Chargement du stock…</option>';
+      addPartModal.show();
+      run('listParts', [], res => {
+        const sel = document.getElementById('apList');
+        window._apParts = res.parts || [];
+        sel.innerHTML = '<option value="">- Choisir un produit -</option>' + window._apParts.map((p, k) =>
+          `<option value="${k}">${esc(p.nom)}${p.couleur ? ' ' + esc(p.couleur) : ''}${p.description ? ' (' + esc(p.description.substring(0, 30)) + ')' : ''} · ${p.prix === '' ? 'sans prix' : euros(p.prix)} · stock ${p.stock}</option>`).join('');
+      }, { silent: true });
+      setTimeout(() => { try { document.getElementById('apCode').focus(); } catch (e) {} }, 400);
+    }
+
+    function scanForPart() {
+      openCodeScanner(code => { document.getElementById('apCode').value = code; lookupPart(); }, addPartModal);
+    }
+
+    function lookupPart() {
+      const code = document.getElementById('apCode').value.trim();
+      if (!code) return;
+      run('findPart', [code], res => showPart(res.part, res.scanned));
+    }
+
+    function pickPartFromList() {
+      const k = document.getElementById('apList').value;
+      if (k === '') return;
+      showPart(window._apParts[parseInt(k, 10)], '');
+    }
+
+    function showPart(p, scanned) {
+      apPart = p;
+      const info = document.getElementById('apInfo');
+      info.style.display = 'block';
+      info.innerHTML = `<strong>${esc(p.nom)}</strong>${p.marque ? ' · ' + esc(p.marque) : ''}${p.couleur ? ' · ' + esc(p.couleur) : ''}
+        ${p.description ? `<div class="small">${esc(p.description)}</div>` : ''}
+        <div class="mt-1">Tarif : <strong>${p.prix === '' ? 'non renseigné' : euros(p.prix)}</strong> · <span class="badge ${p.stock > 0 ? 'bg-success' : 'bg-danger'}">${p.stock > 0 ? 'En stock : ' + p.stock : 'Plus de stock'}</span></div>`;
+      const ok = p.stock > 0;
+      document.getElementById('apForm').style.display = ok ? 'block' : 'none';
+      document.getElementById('apQte').max = p.stock;
+      document.getElementById('apQte').value = 1;
+      document.getElementById('apPrix').value = p.prix === '' ? '' : p.prix;
+      if (ok) setTimeout(() => { const q = document.getElementById('apQte'); q.focus(); q.select(); }, 150);
+    }
+
+    function submitPart() {
+      if (!apPart) return;
+      const numero = document.getElementById('apInter').value;
+      const qte = parseInt(document.getElementById('apQte').value, 10) || 0;
+      if (qte < 1) { showAlert('Indique la quantité.', true); return; }
+      if (qte > apPart.stock) { showAlert('Stock insuffisant : ' + apPart.stock + ' disponible(s).', true); return; }
+      const data = { interventionId: numero, numero: apPart.numero, quantite: qte };
+      if (level() >= 2) data.prix = document.getElementById('apPrix').value;
+      run('addPartToIntervention', [data], res => {
+        addPartModal.hide();
+        toast(qte + ' × ' + apPart.nom + ' ajouté(s) à la facture');
+        loadAppData(true, () => openInterventionDetail(numero));
+      });
+    }
+
+    function removePart(interNumero, numero) {
+      showConfirm("Retirer " + numero + " de la facture ? L'exemplaire retourne en stock.", () => {
+        run('removePartFromIntervention', [numero], () => {
+          toast(numero + ' remis en stock');
+          loadAppData(true, () => openInterventionDetail(interNumero));
+        });
+      }, { title: 'Retirer la pièce', yes: 'Retirer', danger: true });
     }
 
     function openInterBoutique(numero) {
@@ -5780,7 +6040,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
 
     function printersList() {
       const l = appDataCache && appDataCache.printers;
-      return l && l.length ? l : [{ id: 'p1', name: 'Weprint', app: 'Weprint', paperMm: 58, dpi: 203, printMm: 0, qrMm: 20, labelW: 60, labelH: 40, labelQr: 30, offX: 0, offY: 0, trimH: 0 }];
+      return l && l.length ? l : [{ id: 'p55', name: 'Thermique 55 mm', app: 'Weprint', paperMm: 55, dpi: 203, printMm: 0, qrMm: 20, labelW: 60, labelH: 40, labelQr: 30, offX: 0, offY: 0, trimH: 0 }];
     }
 
     /** Imprimante utilisée sur cet appareil : dernier choix mémorisé, sinon imprimante par défaut */
@@ -5854,6 +6114,12 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
           y += Math.round((q.n + 2 * qz) * modF) + 4;
           return;
         }
+        if (it.t === 'logo') {
+          const lh2 = Math.round(base * 2.4);
+          cmds.push({ k: 'logo', y: y, h: lh2 });
+          y += lh2 + 4;
+          return;
+        }
         if (it.t === 'ruler') {
           const sq = Math.round(cfg.qrMm / 25.4 * cfg.dpi);
           cmds.push({ k: 'ruler', y: y, sq: sq, mmDots: cfg.dpi / 25.4, label: Math.round(base * 0.7) });
@@ -5878,6 +6144,11 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
             const ya = y0 + Math.round(r * c.modF), yb = y0 + Math.round((r + 1) * c.modF);
             ctx.fillRect(xa, ya, xb - xa, yb - ya);
           }
+          return;
+        }
+        if (c.k === 'logo') {
+          const lw2 = Math.min(inner, Math.round(c.h * 5.2));
+          drawRcLogo(ctx, Math.round((W - lw2) / 2), c.y, lw2, c.h);
           return;
         }
         if (c.k === 'ruler') {
@@ -5967,6 +6238,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
         });
         return out;
       };
+      const logoH = L.logo ? Math.round(6.5 * mmD) : 0, shT = sh - (L.logo ? logoH + Math.round(1.5 * mmD) : 0);
       const blocks = [];
       if (L.head) blocks.push({ text: L.head, size: 'xl', bold: true, head: true });
       (L.lines || []).forEach(l => { if (l && l.text) blocks.push({ text: l.text, size: l.size || 'n', bold: !!l.bold }); });
@@ -5983,10 +6255,41 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
           total += Math.round(px * 0.25);
         });
         f *= 0.92; guard++;
-      } while (total > sh && guard < 14);
-      const y0 = my + Math.max(0, Math.round((sh - total) / 2));
+      } while (total > shT && guard < 14);
+      const y0 = my + Math.max(0, Math.round((shT - total) / 2));
       laid.forEach(c => { ctx.font = c.font; ctx.fillText(c.line, tx, y0 + c.y); });
+      if (L.logo) drawRcLogo(ctx, tx, my + sh - logoH, Math.min(tw, Math.round(logoH * 5.2)), logoH);
       return cfg;
+    }
+
+
+    /** Logo R'Cycles (1ère étape) : petit vélo stylisé + « R'Cycles », dessiné en noir sur la zone x, y, w, h */
+    function drawRcLogo(ctx, x, y, w, h) {
+      const lw = Math.max(2, Math.round(h * 0.07));
+      const r = h * 0.3, cy = y + h - r - lw;
+      const rx = x + r + lw, fx = rx + r * 2.5;                       // moyeux arrière / avant
+      const bx = rx + r * 1.15, by = cy;                               // pédalier
+      const sx = bx - r * 0.35, sy = cy - r * 1.3;                     // haut du tube de selle
+      const hx = fx - r * 0.4, hy = cy - r * 1.3;                      // haut de la fourche
+      ctx.save();
+      ctx.strokeStyle = '#000'; ctx.fillStyle = '#000'; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      [rx, fx].forEach(cx => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); });
+      ctx.beginPath();
+      ctx.moveTo(rx, cy); ctx.lineTo(bx, by); ctx.lineTo(sx, sy); ctx.lineTo(rx, cy);     // triangle arrière
+      ctx.moveTo(sx, sy); ctx.lineTo(hx, hy); ctx.lineTo(bx, by);                          // haut de cadre + tube diagonal
+      ctx.moveTo(hx, hy); ctx.lineTo(fx, cy);                                              // fourche
+      ctx.moveTo(sx - r * 0.25, sy - lw); ctx.lineTo(sx + r * 0.2, sy - lw);               // selle
+      ctx.moveTo(hx, hy); ctx.lineTo(hx - r * 0.05, hy - r * 0.35); ctx.lineTo(hx + r * 0.3, hy - r * 0.35);  // guidon
+      ctx.stroke();
+      const bikeW = fx + r + lw - x, gap = Math.round(h * 0.18);
+      const tw = w - bikeW - gap;
+      let px = Math.round(h * 0.62);
+      const txt = "R'Cycles";
+      ctx.font = 'bold ' + px + 'px Arial, Helvetica, sans-serif';
+      while (px > 8 && ctx.measureText(txt).width > tw) { px--; ctx.font = 'bold ' + px + 'px Arial, Helvetica, sans-serif'; }
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, x + bikeW + gap, y + h * 0.52);
+      ctx.restore();
     }
 
     function drawAny(canvas, spec) {
@@ -6322,17 +6625,21 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
     function printVeloLabel(numero) {
       const v = appDataCache.velos.find(x => x.numero === numero);
       if (!v) return;
+      const forfait = v.forfaitFin ? 'Forfait méca. : ' + v.forfaitFin : 'Pas de forfait mécanique';
       showTicket({ items: [
         { t: 'text', text: v.numero, size: 'xl', bold: true, align: 'center' },
         { t: 'qr', text: qrContentFor(v.numero) },
-        { t: 'text', text: (v.marque + ' ' + (v.couleur || '')).trim(), size: 'l', bold: true, align: 'center' },
-        { t: 'text', text: v.proprietaireNom, size: 'n', align: 'center' },
+        { t: 'text', text: v.marque || '-', size: 'l', bold: true, align: 'center' },
+        { t: 'text', text: v.couleur || '', size: 'n', align: 'center' },
+        { t: 'text', text: forfait, size: 'n', bold: true, align: 'center' },
+        { t: 'text', text: v.proprietaireNom, size: 's', align: 'center' },
         { t: 'gap' },
-        { t: 'text', text: SHOP_NAME, size: 's', align: 'center' }
-      ], label: { qr: qrContentFor(v.numero), head: v.numero, lines: [
-        { text: (v.marque + ' ' + (v.couleur || '')).trim(), bold: true, size: 'l' },
-        { text: v.proprietaireNom, size: 'n' },
-        { text: SHOP_NAME, size: 's' }
+        { t: 'logo' }
+      ], label: { qr: qrContentFor(v.numero), head: v.numero, logo: true, lines: [
+        { text: v.marque || '-', bold: true, size: 'l' },
+        { text: v.couleur || '', size: 'n' },
+        { text: forfait, size: 'n', bold: true },
+        { text: v.proprietaireNom, size: 's' }
       ] } }, 'Étiquette vélo ' + v.numero, 'etiquette_' + v.numero);
     }
 
@@ -6354,7 +6661,13 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
       if (i.echeance) items.push({ t: 'text', text: 'Échéance : ' + i.echeance, bold: true });
       if (i.soucisClient) items.push({ t: 'gap', h: 6 }, { t: 'text', text: 'Demande du client :', bold: true }, { t: 'text', text: i.soucisClient });
       if (i.pieces) items.push({ t: 'gap', h: 6 }, { t: 'text', text: 'Pièces laissées :', bold: true }, { t: 'text', text: i.pieces });
-      if (Number(i.montant) > 0) items.push({ t: 'hr' }, { t: 'text', text: 'Montant : ' + euros(i.montant) + (i.reglement ? ' (' + i.reglement + ')' : ''), size: 'l', bold: true });
+      const pl = i.lignes || [];
+      if (pl.length) {
+        items.push({ t: 'hr' }, { t: 'text', text: 'Pièces :', bold: true });
+        pl.forEach(l => items.push({ t: 'text', text: l.nom + ' : ' + euros(l.prix), size: 's' }));
+      }
+      const tot = (Number(i.montant) || 0) + pl.reduce((a, l) => a + (Number(l.prix) || 0), 0);
+      if (tot > 0) items.push({ t: 'hr' }, { t: 'text', text: 'Montant : ' + euros(tot) + (i.reglement ? ' (' + i.reglement + ')' : ''), size: 'l', bold: true });
       items.push({ t: 'gap' }, { t: 'qr', text: qrContentFor(i.numeroVelo) });
       showTicket({ items: items }, "Bon d'intervention " + i.numero, 'bon_' + i.numero);
     }
