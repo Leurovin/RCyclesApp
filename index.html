@@ -767,7 +767,7 @@
         </div>
         <ul class="list-unstyled mt-3">
           <li><strong>Programme :</strong> R'Cycles App</li>
-          <li><strong>Version :</strong> 4.11.0 (231226-0557, modifié le 23/12/2026)</li>
+          <li><strong>Version :</strong> 4.11.1 (231226-0618, modifié le 23/12/2026)</li>
           <li><strong>Auteur :</strong> Vincent Lefrant - contact@vincentlefrant.fr</li>
           <li class="mt-3"><strong>Droits de chaque profil :</strong><div class="rights-box mt-2"></div></li>
           <li class="mt-2 text-muted">Ce programme gratuit a été testé en situation réelle. Toutes les fonctions marchent correctement (tests réalisés sous Google Chrome). L'auteur décline toute responsabilité si l'utilisateur ne maîtrise pas l'outil.</li>
@@ -5508,6 +5508,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
     /* ---- Article : création / modification ---- */
     /** mode : '' (nouveau ou modification selon numero) ou 'dup' (duplication : mêmes caractéristiques, sans prix de vente final) */
     function openArticleModal(numero, mode) {
+      if (numero) afterArticle = null;
       detailModal.hide();
       document.getElementById('formArticle').reset();
       const a = numero ? articles().find(x => x.numero === numero) : null;
@@ -5558,7 +5559,9 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
         const finish = failed => {
           showBusy(false);
           articleModal.hide();
-          loadAppData(true);
+          const back = afterArticle; afterArticle = null;
+          if (back && !numero) loadAppData(true, () => { openAddPart(back.inter); setTimeout(() => { document.getElementById('apCode').value = back.code; lookupPart(); }, 900); });
+          else loadAppData(true);
           if (!failed) toast(numero ? 'Article ' + numero + ' modifié'
             : (nums.length > 1 ? nums.length + ' articles créés (' + nums[0] + ' à ' + nums[nums.length - 1] + ')' : 'Article ' + nums[0] + ' créé'));
         };
@@ -5730,7 +5733,9 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
         const q = m ? m[0] : String(code).trim();
         document.getElementById('searchBoutiqueInput').value = q;
         renderBoutique();
-        if (m && articles().some(a => a.numero.toUpperCase() === m[0])) openArticleDetail(articles().find(a => a.numero.toUpperCase() === m[0]).numero);
+        const found = articles().find(a => (m && a.numero.toUpperCase() === m[0]) || (a.ean && a.ean.replace(/\s+/g, '') === String(code).replace(/\s+/g, '')));
+        if (found) { if (m) openArticleDetail(found.numero); return; }
+        if (level() >= 2) proposeCreateProduct(String(code).trim(), '', true);
       });
     }
 
@@ -5788,7 +5793,29 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
     function lookupPart() {
       const code = document.getElementById('apCode').value.trim();
       if (!code) return;
-      run('findPart', [code], res => showPart(res.part, res.scanned));
+      run('findPart', [code], res => showPart(res.part, res.scanned), { onFail: res => {
+        if (res && res.notFound) proposeCreateProduct(code, document.getElementById('apInter').value, res.canCreate);
+        else showAlert((res && res.message) || 'Erreur.', true);
+      } });
+    }
+
+    /** Code inconnu de la base : on propose de créer le produit (Utilisateur avancé et plus) puis de revenir à la facture */
+    let afterArticle = null;
+    function proposeCreateProduct(code, interNumero, canCreate) {
+      if (!canCreate && level() < 2) {
+        showAlert("Le code « " + code + " » n'existe pas dans la boutique. Demande à un Utilisateur avancé de créer le produit, puis scanne-le à nouveau.", true);
+        return;
+      }
+      showConfirm("Le code « " + code + " » n'existe pas dans la boutique.\n\nCréer ce produit maintenant ?", () => {
+        addPartModal.hide();
+        afterArticle = interNumero ? { inter: interNumero, code: code } : null;
+        const isNum = /^B\d{2}-\d+$/i.test(String(code).trim());
+        setTimeout(() => {
+          openArticleModal('');
+          if (!isNum) document.getElementById('arEan').value = code;
+          setTimeout(() => { try { document.getElementById('arNom').focus(); } catch (e) {} }, 400);
+        }, 350);
+      }, { title: 'Produit inconnu', yes: 'Créer le produit', danger: false });
     }
 
     function pickPartFromList() {
@@ -6040,7 +6067,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
 
     function printersList() {
       const l = appDataCache && appDataCache.printers;
-      return l && l.length ? l : [{ id: 'p55', name: 'Thermique 55 mm', app: 'Weprint', paperMm: 55, dpi: 203, printMm: 0, qrMm: 20, labelW: 60, labelH: 40, labelQr: 30, offX: 0, offY: 0, trimH: 0 }];
+      return l && l.length ? l : [{ id: 'p55', name: 'Thermique 55 mm', app: 'Weprint', paperMm: 55, dpi: 203, printMm: 0, qrMm: 20, labelW: 60, labelH: 0, labelQr: 30, offX: 0, offY: 0, trimH: 0 }];
     }
 
     /** Imprimante utilisée sur cet appareil : dernier choix mémorisé, sinon imprimante par défaut */
@@ -6114,9 +6141,18 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
           y += Math.round((q.n + 2 * qz) * modF) + 4;
           return;
         }
+        if (it.t === 'rich') {
+          const px0 = sizes[it.size || 'n'];
+          let px = px0;
+          const meas = p2 => { let w2 = 0; (it.parts || []).forEach(p => { mctx.font = (p.bold ? 'bold ' : '') + p2 + 'px Arial, Helvetica, sans-serif'; w2 += mctx.measureText(p.text).width; }); return w2; };
+          while (px > px0 * 0.6 && meas(px) > inner) px--;
+          cmds.push({ k: 'rich', y: y, parts: it.parts, px: px, align: it.align || 'left', w: meas(px) });
+          y += Math.round(px * 1.3);
+          return;
+        }
         if (it.t === 'logo') {
-          const lh2 = Math.round(base * 2.4);
-          cmds.push({ k: 'logo', y: y, h: lh2 });
+          const lh2 = Math.round(base * 2.6);
+          cmds.push({ k: 'logo', y: y, h: lh2, text: it.text });
           y += lh2 + 4;
           return;
         }
@@ -6146,9 +6182,14 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
           }
           return;
         }
+        if (c.k === 'rich') {
+          let x = c.align === 'center' ? Math.round((W - c.w) / 2) : pad;
+          c.parts.forEach(p => { ctx.font = (p.bold ? 'bold ' : '') + c.px + 'px Arial, Helvetica, sans-serif'; ctx.fillText(p.text, x, c.y); x += ctx.measureText(p.text).width; });
+          return;
+        }
         if (c.k === 'logo') {
-          const lw2 = Math.min(inner, Math.round(c.h * 5.2));
-          drawRcLogo(ctx, Math.round((W - lw2) / 2), c.y, lw2, c.h);
+          const lw2 = Math.min(inner, Math.round(c.h * (c.text && c.text.length > 8 ? 7.4 : 5.2)));
+          drawRcLogo(ctx, Math.round((W - lw2) / 2), c.y, lw2, c.h, c.text);
           return;
         }
         if (c.k === 'ruler') {
@@ -6264,7 +6305,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
 
 
     /** Logo R'Cycles (1ère étape) : petit vélo stylisé + « R'Cycles », dessiné en noir sur la zone x, y, w, h */
-    function drawRcLogo(ctx, x, y, w, h) {
+    function drawRcLogo(ctx, x, y, w, h, label) {
       const lw = Math.max(2, Math.round(h * 0.07));
       const r = h * 0.3, cy = y + h - r - lw;
       const rx = x + r + lw, fx = rx + r * 2.5;                       // moyeux arrière / avant
@@ -6284,7 +6325,7 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
       const bikeW = fx + r + lw - x, gap = Math.round(h * 0.18);
       const tw = w - bikeW - gap;
       let px = Math.round(h * 0.62);
-      const txt = "R'Cycles";
+      const txt = label || "R'Cycles";
       ctx.font = 'bold ' + px + 'px Arial, Helvetica, sans-serif';
       while (px > 8 && ctx.measureText(txt).width > tw) { px--; ctx.font = 'bold ' + px + 'px Arial, Helvetica, sans-serif'; }
       ctx.textBaseline = 'middle';
@@ -6625,21 +6666,22 @@ window.RCQR={make:function(text){var last;for(var t=1;t<=40;t++){try{var q=new Q
     function printVeloLabel(numero) {
       const v = appDataCache.velos.find(x => x.numero === numero);
       if (!v) return;
-      const forfait = v.forfaitFin ? 'Forfait méca. : ' + v.forfaitFin : 'Pas de forfait mécanique';
+      const forfait = v.forfaitFin ? v.forfaitFin : 'aucun';
+      const kv = (k, val) => ({ t: 'rich', parts: [{ text: k + ' : ', bold: true }, { text: val || '-' }], align: 'center' });
       showTicket({ items: [
-        { t: 'text', text: v.numero, size: 'xl', bold: true, align: 'center' },
+        { t: 'logo', text: "R'Cycles App" },
+        { t: 'text', text: 'Garage Solidaire - AOS Courmelles', size: 's', align: 'center' },
+        { t: 'hr' },
+        { t: 'text', text: 'Vélo N° ' + v.numero, size: 'l', bold: true, align: 'center' },
+        kv('Marque', v.marque), kv('Couleur', v.couleur), kv('Propriétaire', v.proprietaireNom),
+        { t: 'gap', h: 6 },
         { t: 'qr', text: qrContentFor(v.numero) },
-        { t: 'text', text: v.marque || '-', size: 'l', bold: true, align: 'center' },
-        { t: 'text', text: v.couleur || '', size: 'n', align: 'center' },
-        { t: 'text', text: forfait, size: 'n', bold: true, align: 'center' },
-        { t: 'text', text: v.proprietaireNom, size: 's', align: 'center' },
-        { t: 'gap' },
-        { t: 'logo' }
+        { t: 'text', text: 'Fin Forfait : ' + forfait, size: 'n', align: 'center' }
       ], label: { qr: qrContentFor(v.numero), head: v.numero, logo: true, lines: [
-        { text: v.marque || '-', bold: true, size: 'l' },
-        { text: v.couleur || '', size: 'n' },
-        { text: forfait, size: 'n', bold: true },
-        { text: v.proprietaireNom, size: 's' }
+        { text: 'Marque : ' + (v.marque || '-'), bold: true, size: 'n' },
+        { text: 'Couleur : ' + (v.couleur || '-'), size: 'n' },
+        { text: 'Propriétaire : ' + (v.proprietaireNom || '-'), size: 's' },
+        { text: 'Fin Forfait : ' + forfait, size: 'n', bold: true }
       ] } }, 'Étiquette vélo ' + v.numero, 'etiquette_' + v.numero);
     }
 
